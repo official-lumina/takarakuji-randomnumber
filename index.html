@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100817">
+<meta name="description" content="宝くじ数字ラボ LUMINA。ルミナと楽しむ数字生成・分析サイト。">
+<title>宝くじ数字ラボ LUMINA</title>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#home">✦ LUMINA<small>NUMBER LAB</small></a>
+  <button class="menu-button" id="menuButton" aria-label="メニュー">☰</button>
+  <nav id="navigation">
+    <a href="#home">ホーム</a>
+    <a href="#lotteries">数字生成</a>
+    <a href="#analysis">数字分析</a>
+    <a href="#mybook">マイ数字帳</a>
+    <a href="#winning-results">当せん番号</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">WELCOME TO NUMBER LAB</div>
+    <h1>宝くじ数字ラボ<br><span>LUMINA</span></h1>
+    <p class="catchcopy">ルミナと楽しむ、数字選びの研究所。</p>
+    <p class="subcopy">数字を選ぶ。可能性を楽しむ。</p>
+
+    <a href="#lotteries" class="main-button">
+      <span>✦</span> 数字を生成する <span>›</span>
+    </a>
+  </div>
+
+  <div class="hero-character">
+    <div class="character-glow"></div>
+    <img src="lumina.png" alt="ルミナ" class="lumina-image">
+  </div>
+
+  <div class="hero-stars star-one">✦</div>
+  <div class="hero-stars star-two">✧</div>
+  <div class="hero-stars star-three">✦</div>
+</section>
+
+<section class="lottery-section" id="lotteries">
+  <div class="section-heading">
+    <span>LOTTERY SELECT</span>
+    <h2>宝くじを選ぶ</h2>
+    <p>数字を生成したい宝くじを選択してください。</p>
+  </div>
+
+  <div class="lottery-grid">
+    <button class="lottery-card" data-lottery="ロト7">
+      <b>7</b><strong>ロト7</strong><small>LOTO 7</small>
+    </button>
+    <button class="lottery-card" data-lottery="ロト6">
+      <b>6</b><strong>ロト6</strong><small>LOTO 6</small>
+    </button>
+    <button class="lottery-card" data-lottery="ミニロト">
+      <b>5</b><strong>ミニロト</strong><small>MINI LOTO</small>
+    </button>
+    <button class="lottery-card" data-lottery="ビンゴ5">
+      <b>B</b><strong>ビンゴ5</strong><small>BINGO 5</small>
+    </button>
+    <button class="lottery-card" data-lottery="ナンバーズ4">
+      <b>4</b><strong>ナンバーズ4</strong><small>NUMBERS 4</small>
+    </button>
+    <button class="lottery-card" data-lottery="ナンバーズ3">
+      <b>3</b><strong>ナンバーズ3</strong><small>NUMBERS 3</small>
+    </button>
+  </div>
+
+  <p id="selectionMessage" class="selection-message">
+    宝くじを選択してください。
+  </p>
+
+  <section class="generator-panel" id="generator">
+    <div class="section-heading">
+      <span>LUCKY NUMBER GENERATOR</span>
+      <h2>ルミナの数字生成</h2>
+      <p>好きな演出で、今日の数字を選ぼう。</p>
+    </div>
+
+    <div class="generator-settings">
+      <label>
+        抽選演出
+        <select id="effectMode">
+          <option value="roulette">ルーレット</option>
+          <option value="slot">スロット</option>
+        </select>
+      </label>
+
+      <label class="setting-check">
+        <input type="checkbox" id="fixedEffect">
+        演出を固定
+      </label>
+
+      <label class="setting-check">
+        <input type="checkbox" id="fixedLottery">
+        この宝くじをホーム画面に固定
+      </label>
+    </div>
+
+    <div class="generator-result">
+      <div id="generatorLotteryName">宝くじを選択してください</div>
+      <div id="numberResult" class="number-result">
+        <span class="result-placeholder">✦</span>
+      </div>
+            <div class="share-buttons" id="shareButtons" hidden>
+        <button id="shareX" type="button">𝕏</button>
+        <button id="shareLine" type="button">LINE</button>
+        <button id="shareInstagram" type="button">Instagram</button>
+        <button id="shareFacebook" type="button">Facebook</button>
+        <button id="shareEmail" type="button">メール</button>
+        <button id="shareCopy" type="button">数字をコピー</button>
+
+        <details class="share-more">
+          <summary>その他の共有先</summary>
+          <div class="share-more-list">
+            <button id="shareThreads" type="button">Threads</button>
+            <button id="shareBluesky" type="button">Bluesky</button>
+            <button id="shareWhatsApp" type="button">WhatsApp</button>
+            <button id="shareTelegram" type="button">Telegram</button>
+            <button id="shareReddit" type="button">Reddit</button>
+            <button id="shareOther" type="button">端末の共有メニュー</button>
+          </div>
+        </details>
+      </div>
+      <p id="generatorMessage">宝くじを選ぶと数字を生成できます。</p>
+    </div>
+
+    <button id="generateButton" class="main-button generator-button" disabled>
+      ✦ 数字を生成する
+    </button>
+  </section>
+
+</section>
+
+<section class="analysis-section" id="analysis">
+  <div class="section-heading">
+    <span>NUMBER ANALYSIS</span>
+    <h2>数字分析</h2>
+    <p>数字の出現傾向をチェックしよう。</p>
+  </div>
+  <div class="analysis-panel">
+    <label for="analysisLottery">分析する宝くじ</label>
+    <select id="analysisLottery">
+      <option value="ロト7">ロト7</option>
+      <option value="ロト6">ロト6</option>
+      <option value="ミニロト">ミニロト</option>
+      <option value="ビンゴ5">ビンゴ5</option>
+      <option value="ナンバーズ4">ナンバーズ4</option>
+      <option value="ナンバーズ3">ナンバーズ3</option>
+    </select>
+    <div id="analysisSummary" class="analysis-summary"></div>
+<div class="analysis-controls">
+  <label for="analysisPeriod">集計期間</label>
+  <select id="analysisPeriod">
+    <option value="10">直近10回</option>
+    <option value="30">直近30回</option>
+    <option value="all" selected>全期間</option>
+  </select>
+</div>
+<div id="analysisRanking" class="analysis-ranking"></div>
+<div class="bonus-analysis">
+  <h3>ボーナス数字の出現傾向</h3>
+  <div id="bonusAnalysisSummary" class="analysis-summary"></div>
+  <div id="bonusAnalysisResults" class="analysis-results"></div>
+<div class="parity-analysis">
+  <h3>奇数・偶数の割合</h3>
+  <div id="parityAnalysisSummary" class="analysis-summary"></div>
+  <div id="parityAnalysisResults" class="analysis-results"></div>
+<div class="sum-analysis">
+  <h3>当せん数字の合計値</h3>
+  <div id="sumAnalysisSummary" class="analysis-summary"></div>
+  <div id="sumAnalysisResults" class="analysis-results"></div>
+<div class="recommend-analysis">
+  <h3>分析からおすすめ数字を生成</h3>
+  <p>過去の出現頻度を参考に数字を組み合わせます。</p>
+  <button id="recommendNumberButton" type="button">おすすめ数字を生成</button>
+  <div id="recommendNumberResult" class="recommend-number-result"></div>
+
+<div class="recommend-history">
+  <h3>おすすめ生成履歴</h3>
+  <div id="recommendHistoryList"></div>
+<button id="clearRecommendHistory" type="button">
+  おすすめ履歴をすべて削除
+</button>
+
+</div>
+<button id="saveRecommendNumber" type="button" class="save-recommend-button">
+  このおすすめ数字をマイ数字帳に保存
+</button>
+
+  <p class="analysis-note">※過去の出現頻度は将来の当せんを予測するものではありません。</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+    <div id="analysisResults" class="analysis-results"></div>
+    <p class="analysis-note">※当せん番号の公式データを取り込むまでは、マイ数字帳の生成履歴を集計します。出現頻度は当せん確率を予測するものではありません。</p>
+  </div>
+</section>
+
+<section class="feature-section" id="features">
+  <div class="section-heading">
+    <span>LUMINA FEATURES</span>
+    <h2>数字をもっと楽しむ</h2>
+  </div>
+
+  <div class="feature-grid">
+    <article class="feature-card">
+      <span>✦</span>
+      <h3>数字分析</h3>
+      <p>過去の当選番号や数字の出現傾向を分析。</p>
+    </article>
+    <article class="feature-card" id="book">
+      <span>♡</span>
+      <h3>マイ数字帳</h3>
+      <p>お気に入りの数字や生成履歴を保存。</p>
+    </article>
+    <article class="feature-card">
+      <span>✧</span>
+      <h3>ルミナ</h3>
+      <p>ルミナと一緒に数字選びを楽しもう。</p>
+    </article>
+  </div>
+</section>
+
+
+<section class="mybook-section" id="mybook">
+  <div class="section-heading">
+    <span>MY NUMBER BOOK</span>
+    <h2>マイ数字帳</h2>
+    <p>ルミナと一緒に選んだ数字を保存しよう。</p>
+  </div>
+
+  <div class="book-tabs">
+    <button class="book-tab active" data-tab="history">生成履歴</button>
+    <button class="book-tab" data-tab="favorites">お気に入り</button>
+  </div>
+
+  <div id="bookList" class="book-list"></div>
+
+  <section class="winning-check-history">
+    <h3>当せん照合履歴</h3>
+    <div id="winningCheckHistoryList"></div>
+  </section>
+  <p id="bookEmpty" class="book-empty">まだ保存された数字はありません。</p>
+</section>
+
+
+<section class="results-section" id="winning-results">
+  <div class="section-heading">
+    <span>OFFICIAL WINNING NUMBERS</span>
+    <h2>当せん番号・過去の結果</h2>
+    <p>最新の当せん番号と過去の抽せん結果を確認できます。</p>
+  </div>
+
+  <div class="winning-search">
+    <h3>当せん番号を検索</h3>
+    <div class="winning-search-controls">
+      <select id="winningLottery">
+        <option value="ロト7">ロト7</option>
+        <option value="ロト6">ロト6</option>
+        <option value="ミニロト">ミニロト</option>
+        <option value="ビンゴ5">ビンゴ5</option>
+        <option value="ナンバーズ4">ナンバーズ4</option>
+        <option value="ナンバーズ3">ナンバーズ3</option>
+      </select>
+      <input id="winningIssue" type="number" min="1" placeholder="抽せん回（空欄で最新）">
+      <button id="winningSearchButton" type="button">検索</button>
+    </div>
+    <div id="winningSearchResult"></div>
+  </div>
+
+  <div class="results-grid">
+    <a class="result-card" href="https://www.mizuhobank.co.jp/takarakuji/check/loto/loto7/index.html" target="_blank" rel="noopener">
+      <strong>ロト7</strong><span>最新・過去の当せん番号 ↗</span>
+    </a>
+    <a class="result-card" href="https://www.mizuhobank.co.jp/takarakuji/check/loto/loto6/index.html" target="_blank" rel="noopener">
+      <strong>ロト6</strong><span>最新・過去の当せん番号 ↗</span>
+    </a>
+    <a class="result-card" href="https://www.mizuhobank.co.jp/takarakuji/check/loto/miniloto/index.html" target="_blank" rel="noopener">
+      <strong>ミニロト</strong><span>最新・過去の当せん番号 ↗</span>
+    </a>
+    <a class="result-card" href="https://www.mizuhobank.co.jp/takarakuji/check/bingo/bingo5/index.html" target="_blank" rel="noopener">
+      <strong>ビンゴ5</strong><span>最新・過去の当せん番号 ↗</span>
+    </a>
+    <a class="result-card" href="https://www.mizuhobank.co.jp/takarakuji/check/numbers/numbers4/index.html" target="_blank" rel="noopener">
+      <strong>ナンバーズ4</strong><span>最新・過去の当せん番号 ↗</span>
+    </a>
+    <a class="result-card" href="https://www.mizuhobank.co.jp/takarakuji/check/numbers/numbers3/index.html" target="_blank" rel="noopener">
+      <strong>ナンバーズ3</strong><span>最新・過去の当せん番号 ↗</span>
+    </a>
+  </div>
+
+  <p class="results-note">※当せん番号はみずほ銀行の公式情報を参照しています。</p>
+</section>
+
+<footer>
+  <div class="footer-logo">✦ LUMINA</div>
+  <p>宝くじ数字ラボ LUMINA</p>
+  <small>© 2026 LUMINA NUMBER LAB</small>
+</footer>
+</main>
+
+<script src="data/winning-results.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
